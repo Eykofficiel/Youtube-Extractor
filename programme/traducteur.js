@@ -8,7 +8,7 @@ let proc = null, entree = null, repos = null;
 function demarrer() {
   if (proc) return;
   proc = new Deno.Command(Deno.execPath(), {
-    args: ["run", "-A", "--no-prompt", "--config", chemin(new URL("deno.json", ICI)), chemin(new URL("traducteur.js", ICI))],
+    args: ["run", "-A", "--no-prompt", "--no-config", chemin(new URL("traducteur.js", ICI))],
     stdin: "piped", stdout: "piped", stderr: "inherit"
   }).spawn();
   entree = proc.stdin.getWriter();

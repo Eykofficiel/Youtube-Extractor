@@ -1,6 +1,7 @@
 # Retéléchargé ou recréé par INSTALLER.bat
 programme/outils/
 programme/modeles/
+programme/moteur/
 programme/temp/
 node_modules/
 # Propre à chaque utilisateur

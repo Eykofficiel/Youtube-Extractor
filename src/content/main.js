@@ -91,9 +91,12 @@
       if (!s || !s.ok) throw new Error("Le programme local ne répond plus pendant la traduction.");
       if (s.erreur) throw new Error("Traducteur local : " + s.erreur);
       if (s.fini) return s.lignes;
-      setStatus(s.etape === "modele"
-        ? `Téléchargement du modèle de traduction (une seule fois)… ${s.progres} %`
-        : `Traduction en ${langName(vers)}… ${s.progres || 0} %`, "", null, true);
+      const etapes = {
+        preparation: "Préparation du traducteur…",
+        moteur: `Téléchargement du traducteur (une seule fois)… ${s.progres} %`,
+        modele: `Téléchargement de la langue (une seule fois, environ 110 Mo)… ${s.progres} %`
+      };
+      setStatus(etapes[s.etape] || `Traduction en ${langName(vers)}… ${s.progres || 0} %`, "", null, true);
     }
   }
 
