@@ -1,0 +1,10 @@
+# Retéléchargé ou recréé par INSTALLER.bat
+programme/outils/
+programme/modeles/
+programme/temp/
+node_modules/
+# Propre à chaque utilisateur
+programme/config.json
+programme/journal.txt
+programme/maj.json
+*.log

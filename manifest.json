@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Youtube Extractor",
+  "short_name": "YT Extractor",
+  "version": "2.0.0",
+  "description": "Transcription (copier / .txt) et téléchargement MP4 / MP3 des vidéos YouTube, Shorts, lives, TikTok et Instagram, dans un seul panneau.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Youtube Extractor",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "cookies",
+    "downloads",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47823/*",
+    "https://www.youtube.com/*",
+    "https://www.tiktok.com/*",
+    "https://*.tiktokcdn.com/*",
+    "https://*.tiktokcdn-us.com/*",
+    "https://*.tiktokcdn-eu.com/*",
+    "https://*.tiktokv.com/*",
+    "https://*.tiktokv.us/*",
+    "https://*.tiktokv.eu/*",
+    "https://*.ibytedtos.com/*",
+    "https://*.byteoversea.com/*",
+    "https://www.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*",
+    "https://m.youtube.com/*",
+    "https://music.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://www.tiktok.com/*",
+        "https://www.instagram.com/*",
+        "https://m.youtube.com/*",
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "src/shared/settings.js",
+        "src/content/extractors.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "copy-transcript": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Copier la transcription de la vidéo ouverte"
+    },
+    "download-mp4": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Télécharger la vidéo ouverte en MP4"
+    }
+  }
+}

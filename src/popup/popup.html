@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Youtube Extractor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../../icons/icon48.png" alt="" width="36" height="36">
+    <div>
+      <h1>Youtube Extractor</h1>
+      <p>YouTube · Shorts · Lives · Reels · TikTok</p>
+    </div>
+  </header>
+
+  <section class="card" id="status">
+    <span class="dot"></span>
+    <div class="st-text">
+      <strong id="st-title">Recherche d'une vidéo…</strong>
+      <small id="st-sub"></small>
+    </div>
+  </section>
+
+  <h2>Transcription</h2>
+  <div class="actions">
+    <button id="copy" class="primary" disabled>Copier dans le presse-papiers</button>
+    <button id="dl" class="secondary" disabled title="Télécharger en fichier .txt">⬇ .txt</button>
+  </div>
+
+  <h2>Télécharger la vidéo <span id="prog" class="prog"><i></i><span id="prog-txt">Programme…</span></span></h2>
+  <div class="actions">
+    <button id="btn-mp4" class="dlbtn mp4" disabled>⬇ Vidéo MP4 ▾</button>
+    <button id="btn-mp3" class="dlbtn mp3" disabled>⬇ Son MP3</button>
+  </div>
+  <div id="qualites" class="qrow" hidden>
+    <button class="qual" data-q="1080"><b>1080p</b><span>Se lit partout</span></button>
+    <button class="qual" data-q="2160"><b>4K</b><span>Meilleure qualité</span></button>
+  </div>
+  <div id="aide-hors-ligne" class="aide" hidden>
+    <strong>Le programme de téléchargement n'est pas lancé.</strong>
+    Double-cliquez sur <b>LANCER.bat</b> dans le dossier <b>Telechargeur-YouTube</b> (ou <b>INSTALLER.bat</b> la première fois).
+    La transcription fonctionne sans.
+  </div>
+  <div id="bandeau-maj" class="bandeau" hidden></div>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+  <section id="historique" hidden>
+    <h2>Derniers téléchargements</h2>
+    <ul id="liste"></ul>
+  </section>
+
+  <details>
+    <summary>Format de la transcription</summary>
+    <label class="sw"><span>Inclure les horodatages</span><input type="checkbox" data-k="timestamps"><i></i></label>
+    <label class="sw"><span>Afficher le titre de la vidéo</span><input type="checkbox" data-k="title"><i></i></label>
+    <label class="sw"><span>Espacement entre les lignes</span><input type="checkbox" data-k="spacing"><i></i></label>
+    <label class="sw"><span>Regrouper en paragraphes</span><input type="checkbox" data-k="paragraph"><i></i></label>
+    <label class="field"><span>Traduire automatiquement en</span>
+      <select data-k="translateTo">
+        <option value="">Ne pas traduire</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+      </select>
+    </label>
+    <label class="sw"><span>Ajouter une invite de résumé IA</span><input type="checkbox" data-k="aiPrompt"><i></i></label>
+    <div id="ai-box" class="ai-box">
+      <textarea data-k="aiPromptText" rows="5" spellcheck="false"></textarea>
+      <button id="ai-reset" class="link" type="button">Réinitialiser l'invite</button>
+    </div>
+    <label class="field"><span>Langue préférée</span>
+      <input type="text" data-k="lang" placeholder="origine (ex : fr, en)" maxlength="10">
+    </label>
+  </details>
+
+  <details>
+    <summary>Interface</summary>
+    <label class="sw"><span>Télécharger via le navigateur (liste « Téléchargements »)</span><input type="checkbox" data-k="browserDownload"><i></i></label>
+    <label class="sw"><span>Panneau automatique sur la page</span><input type="checkbox" data-k="autoShow"><i></i></label>
+    <label class="sw"><span>Section Transcription</span><input type="checkbox" data-k="showTranscript"><i></i></label>
+    <label class="sw"><span>Section Téléchargement</span><input type="checkbox" data-k="showDownload"><i></i></label>
+    <label class="sw"><span>Bouton « Télécharger .txt »</span><input type="checkbox" data-k="download"><i></i></label>
+    <label class="field"><span>Thème</span>
+      <select data-k="theme">
+        <option value="auto">Automatique</option>
+        <option value="light">Clair</option>
+        <option value="dark">Sombre</option>
+      </select>
+    </label>
+  </details>
+
+  <details id="reglages" hidden>
+    <summary>Programme de téléchargement</summary>
+    <div class="reglage">
+      <div class="reglage-titre">📁 Dossier des téléchargements</div>
+      <div id="dossier-chemin" class="chemin"></div>
+      <div class="actions">
+        <button id="btn-ouvrir-dossier" class="petit">Ouvrir</button>
+        <button id="btn-changer-dossier" class="petit">Changer…</button>
+      </div>
+    </div>
+    <label class="sw"><span>Choisir la destination à chaque fois</span><input type="checkbox" id="chk-demander"><i></i></label>
+    <div class="reglage">
+      <div id="versions" class="sous-texte"></div>
+      <div id="etat-maj" class="sous-texte"></div>
+      <div class="actions"><button id="btn-maj" class="petit">Tout mettre à jour</button></div>
+    </div>
+  </details>
+
+  <footer>Sans pub · sans pistage · tout reste sur votre PC<br>
+    <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>T</kbd> copier · <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>D</kbd> télécharger</footer>
+
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
